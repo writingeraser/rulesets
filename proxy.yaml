@@ -30,3 +30,23 @@ payload:
   # Ключевые слова, чтобы поймать любые новые поддомены, которые Google может добавить
   - DOMAIN-KEYWORD,gemini
   - DOMAIN-KEYWORD,bard
+
+# Telegram
+
+  # Встроенные базы геоданных Mihomo (основные домены и AS62041/AS62014/AS44907/AS59930)
+  - GEOSITE,telegram
+  - GEOIP,telegram,no-resolve
+
+  # Основные домены, веб-версии и CDN (на случай задержек обновления geosite)
+  - DOMAIN-SUFFIX,t.me
+  - DOMAIN-SUFFIX,tdesktop.com
+  - DOMAIN-SUFFIX,telegra.ph
+  - DOMAIN-SUFFIX,telegram.dog
+  - DOMAIN-SUFFIX,telegram.me
+  - DOMAIN-SUFFIX,telegram.org
+  - DOMAIN-SUFFIX,telegram.space
+  - DOMAIN-SUFFIX,telesco.pe
+  - DOMAIN-SUFFIX,tg.dev
+  - DOMAIN-SUFFIX,tx.me
+  - DOMAIN-SUFFIX,usercontent.dev
+  - DOMAIN-KEYWORD,nicegram
