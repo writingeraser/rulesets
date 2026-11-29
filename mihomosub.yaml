@@ -1,0 +1,405 @@
+mixed-port: 7890
+socks-port: 7891
+redir-port: 7892
+allow-lan: true
+mode: rule
+unified-delay: true
+geo-auto-update: true
+geo-update-interval: 12
+log-level: info
+external-controller: 127.0.0.1:9090
+dns:
+  enable: true
+  use-hosts: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 1.1.1.1
+    - 77.88.8.8
+    - 8.8.8.8
+    - 9.9.9.9
+  nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  fallback:
+    - tls://8.8.4.4
+    - tls://1.1.1.1
+    - tls://9.9.9.9
+    - 1.1.1.1
+    - 9.9.9.9
+  direct-nameserver:
+    - 77.88.8.8
+    - 77.88.8.1
+    - 1.1.1.1
+    - 9.9.9.9
+    - 8.8.4.4
+  process-name-filter:
+    - FortniteClient-Win64-Shipping.exe
+  fake-ip-filter-mode: rule
+  fake-ip-filter:
+     - RULE-SET,eraser-fakeip-filter,real-ip
+     - MATCH,fake-ip
+
+tun:
+  enable: true
+  stack: mips
+  congestion-controller: bbr3
+  auto-route: true
+  auto-detect-interface: true
+  dns-hijack:
+    - any:53
+  exclude-package:
+    - ru.oneme.app
+    - bbl.intl.bambulab.com
+    - com.alterevit.gorod
+    - com.android.bips
+    - com.apegroup.mcdonaldsrussia
+    - com.avito.android
+    - com.drive2
+    - com.google.android.apps.restore
+    - com.gpn.azs
+    - com.hintsolutions.donor
+    - com.ivolk.StrelkaGPS
+    - com.logistic.sdek
+    - com.newword.medved.bbb
+    - com.octopod.russianpost.client.android
+    - com.orgp.spbpodorozhnik
+    - com.rstgames.durak
+    - com.vkontakte.android
+    - com.wildberries.ru
+    - com.yandex.aliceapp
+    - com.yandex.bank
+    - com.yandex.iot
+    - com.yandex.lavka
+    - com.yandex.searchapp
+    - io.github.dovecoteescapee.byedpi
+    - io.itforces.android.timetable
+    - ru.afisha.android
+    - ru.alfabank.mobile.android
+    - ru.aliexpress.buyer
+    - ru.beru.android
+    - ru.burgerking
+    - ru.chitaigorod.mobile
+    - ru.desktop.flutter_hbb
+    - ru.dns.shop.android
+    - ru.dodopizza.app
+    - ru.domyland.smlt
+    - ru.drom.numbers
+    - ru.dublgis.dgismobile
+    - ru.fns.lkfl
+    - ru.foodfox.client
+    - ru.fourpda.client
+    - ru.gosuslugi.auto
+    - ru.gosuslugi.goskey
+    - ru.karofilm.app
+    - ru.kfc.kfc_delivery
+    - ru.kinopoisk
+    - ru.kontur.talk
+    - ru.mail.mailapp
+    - ru.megafon.mlk
+    - ru.mosgorpass
+    - ru.mosmetro.metro
+    - ru.mosparking.appnew
+    - ru.napoleonit.kb
+    - ru.nspk.mirpay
+    - ru.onlime.my.app
+    - ru.ozon.app.android
+    - ru.perekrestok.app
+    - ru.plus.bookmate
+    - ru.pyaterochka.app.browser
+    - ru.reso.app
+    - ru.reso.osago
+    - ru.rostel
+    - ru.rutube.app
+    - ru.safib.assistant
+    - ru.sogaz.app
+    - ru.tele2.mytele2
+    - ru.tutu.tutu_emp
+    - ru.unlimitedtech.express
+    - ru.vk.store
+    - ru.vkusvill
+    - ru.vtb24.mobilebanking.android
+    - ru.yandex.androidkeyboard
+    - ru.yandex.mail
+    - ru.yandex.metro
+    - ru.yandex.mobile.afisha
+    - ru.yandex.mobile.gasstations
+    - ru.yandex.music
+    - ru.yandex.rasp
+    - ru.yandex.taxi
+    - ru.yandex.travel
+    - ru.yandex.uber
+    - ru.yandex.weatherplugin
+    - ru.yandex.yandexmaps
+    - to.boosty.mobile
+
+
+proxies: # LEAVE THIS LINE!
+
+proxy-groups:
+  - name: VPN
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hijacking.png
+    type: select
+    include-all: false
+    proxies:
+      - ⚡️Авто
+      # LEAVE THIS LINE!
+  - name: ⚡️Авто
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+    type: fallback
+    url: https://captive.apple.com/generate_204
+    hidden: true
+    lazy: true
+    interval: 300
+    include-all: false
+    proxies:
+      # LEAVE THIS LINE!
+  - name: 📖MANGA🌸
+    type: select
+    hidden: false
+    remnawave:
+      include-proxies: false
+    proxies:
+      - Напрямую
+      - VPN
+  
+  - name: Напрямую
+    type: select
+    hidden: true
+    remnawave:
+      include-proxies: false
+    proxies:
+      - DIRECT
+
+
+# 🎲 Управление фоновым и неразмеченным трафиком (MATCH).
+  # Полезно для онлайн-игр (Fortnite, Apex, PUBG и др.): если игровые серверы или голоса 
+  # не попали в списки правил, переключите эту группу в DIRECT для минимального пинга 
+  # или в VPN, если нужно обойти блокировки подключения.
+  - name: 🎲 MATCH (Остальной трафик)
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Bypass.png
+    type: select
+    remnawave:
+      include-proxies: false
+    proxies:
+      - VPN
+      - Напрямую
+
+rule-providers:
+
+  eraser-manga:
+    type: http
+    url: https://raw.githubusercontent.com/writingeraser/rulesets/refs/heads/main/manga.yml
+    interval: 3600
+    behavior: classical
+    format: yaml
+    path: ./rule-sets/eraser-manga.yaml
+
+  eraser-fakeip-filter:
+    type: http
+    url: https://raw.githubusercontent.com/writingeraser/rulesets/refs/heads/main/fakeip-rules.yaml
+    interval: 3600
+    behavior: classical
+    format: yaml
+    path: ./rule-sets/eraser-fakeip-filter.yaml
+
+  eraser-proxy:
+    type: http
+    url: https://raw.githubusercontent.com/writingeraser/rulesets/refs/heads/main/proxy.yaml
+    interval: 3600
+    behavior: classical
+    format: yaml
+    path: ./rule-sets/eraser-proxy.yaml
+
+
+  eraser-direct:
+    type: http
+    url: https://raw.githubusercontent.com/writingeraser/rulesets/refs/heads/main/direct.yaml
+    interval: 3600
+    behavior: classical
+    format: yaml
+    path: ./rule-sets/eraser-direct.yaml
+
+  eraser-fortnite:
+    type: http
+    url: https://raw.githubusercontent.com/writingeraser/rulesets/refs/heads/main/fortnite.yaml
+    interval: 3600
+    behavior: classical
+    format: yaml
+    path: ./rule-sets/eraser-fortnite.yaml
+
+  eraser-nintendo:
+    type: http
+    url: https://raw.githubusercontent.com/writingeraser/rulesets/refs/heads/main/nintendo.yaml
+    interval: 3600
+    behavior: classical
+    format: yaml
+    path: ./rule-sets/eraser-nintendo.yaml
+
+  eraser-coros:
+    type: http
+    url: https://raw.githubusercontent.com/writingeraser/rulesets/refs/heads/main/coros.yaml
+    interval: 3600
+    behavior: classical
+    format: yaml
+    path: ./rule-sets/eraser-coros.yaml
+
+  ru-inline-banned:
+    type: http
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/other/inline/ru-inline-banned.yaml
+    interval: 86400
+    behavior: classical
+    format: yaml
+#    path: ./rule-sets/ru-inline-banned.yaml
+  ru-inline:
+    type: http
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/other/inline/ru-inline.yaml
+    interval: 86400
+    behavior: classical
+    format: yaml
+#    path: ./rule-sets/ru-inline.yaml
+  ru-app-list:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/other/ru-app-list.yaml
+#    path: ./rule-sets/ru-app-list.yaml
+    interval: 86400
+  games-direct:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/other/games-direct.yaml
+#    path: ./rule-sets/games-direct.yaml
+    interval: 86400
+  torrent-trackers:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/other/torrent-trackers.mrs
+#    path: ./rule-sets/torrent-trackers.mrs
+    interval: 86400
+  torrent-clients:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/other/torrent-clients.yaml
+#    path: ./rule-sets/torrent-clients.yaml
+    interval: 86400
+  geosite-ru:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/category-ru.mrs
+#    path: ./geosite-ru.mrs
+    interval: 86400
+  xiaomi:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/xiaomi.mrs
+#    path: ./rule-sets/xiaomi.mrs
+    interval: 86400
+  blender:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/blender.mrs
+#    path: ./rule-sets/blender.mrs
+    interval: 86400
+  drweb:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/drweb.mrs
+#    path: ./rule-sets/drweb.mrs
+    interval: 86400
+  debian:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/debian.mrs
+#    path: ./rule-sets/debian.mrs
+    interval: 86400
+  canonical:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/canonical.mrs
+#    path: ./rule-sets/canonical.mrs
+    interval: 86400
+  python:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/python.mrs
+#    path: ./rule-sets/python.mrs
+    interval: 86400
+  geoip-ru:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geoip/ru.mrs
+#    path: ./geoip-ru.mrs
+    interval: 86400
+  geosite-private:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/private.mrs
+#    path: ./geosite-private.mrs
+    interval: 86400
+  geoip-private:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geoip/private.mrs
+#    path: ./geoip-private.mrs
+    interval: 86400
+  ads:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/category-ads-all.mrs
+#    path: ./category-ads-all.mrs
+    interval: 86400
+  youtube:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/youtube.mrs
+#    path: ./youtube.mrs
+    interval: 86400
+
+rules:
+  - RULE-SET,geoip-private,Напрямую,no-resolve
+  - RULE-SET,geosite-private,Напрямую
+  - RULE-SET,eraser-manga,📖MANGA🌸
+  - RULE-SET,eraser-nintendo,VPN
+  - GEOSITE,epicgames,Напрямую
+  - RULE-SET,eraser-fortnite,Напрямую
+  - RULE-SET,eraser-coros,VPN
+  - RULE-SET,eraser-proxy,VPN
+  - RULE-SET,eraser-direct,Напрямую
+  - PROCESS-NAME,steam,Напрямую
+  - PROCESS-NAME,steam.exe,Напрямую
+  - RULE-SET,ads,REJECT
+  - RULE-SET,youtube,VPN
+  - RULE-SET,ru-inline-banned,VPN
+  - PROCESS-NAME,Discord.exe,VPN
+  - PROCESS-NAME,discord,VPN
+  - RULE-SET,ru-app-list,Напрямую
+  - RULE-SET,games-direct,Напрямую
+  - RULE-SET,torrent-clients,Напрямую
+  - RULE-SET,torrent-trackers,Напрямую
+  - RULE-SET,ru-inline,Напрямую
+  - RULE-SET,geosite-ru,Напрямую
+  - RULE-SET,xiaomi,Напрямую
+  - RULE-SET,blender,Напрямую
+  - RULE-SET,drweb,Напрямую
+  - RULE-SET,debian,Напрямую
+  - RULE-SET,canonical,Напрямую
+  - RULE-SET,python,Напрямую
+  - RULE-SET,geoip-ru,Напрямую,no-resolve
+  - DOMAIN-SUFFIX,ip.sb,Напрямую
+  - MATCH,🎲 MATCH (Остальной трафик)
