@@ -70,6 +70,7 @@ payload:
   - DOMAIN-SUFFIX,express.ms
   - DOMAIN-SUFFIX,xcts.ru
   - DOMAIN,xlnk.ms
+  - DOMAIN-SUFFIX,zerofs.link
   - DOMAIN,effectssdk.ai
   - DOMAIN-SUFFIX,rpharm.ru
   - IP-CIDR,178.154.224.0/20
