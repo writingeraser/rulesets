@@ -1,8 +1,8 @@
 mixed-port: 7890
 socks-port: 7891
-redir-port: 7892
 allow-lan: true
 mode: rule
+find-process-mode: strict
 unified-delay: true
 geo-auto-update: true
 geo-update-interval: 12
@@ -15,26 +15,42 @@ dns:
   fake-ip-range: 198.18.0.1/16
   default-nameserver:
     - 1.1.1.1
-    - 77.88.8.8
     - 8.8.8.8
+    - 77.88.8.8
     - 9.9.9.9
   nameserver:
-    - https://doh.pub/dns-query
-    - https://dns.alidns.com/dns-query
+    - https://1.1.1.1/dns-query
+    - https://1.0.0.1/dns-query
+    - https://dns.google/dns-query
+    - https://8.8.4.4/dns-query
+    - https://dns.quad9.net/dns-query
   fallback:
-    - tls://8.8.4.4
     - tls://1.1.1.1
-    - tls://9.9.9.9
+    - tls://1.0.0.1
+    - tls://dns.google
+    - tls://8.8.4.4
+    - tls://dns.quad9.net
     - 1.1.1.1
-    - 9.9.9.9
+    - 8.8.8.8
   direct-nameserver:
     - 77.88.8.8
     - 77.88.8.1
     - 1.1.1.1
+    - 8.8.8.8
     - 9.9.9.9
-    - 8.8.4.4
-  process-name-filter:
-    - FortniteClient-Win64-Shipping.exe
+  proxy-server-nameserver:
+    - 1.1.1.1
+    - 9.9.9.9
+    - 8.8.8.8
+  fallback-filter:
+    geoip: false
+  nameserver-policy:
+    "geosite:private,rule-set:geoip-ru,rule-set:geosite-ru":
+      - 77.88.8.8
+      - 77.88.8.1
+    "rule-set:ru-inline,ru-app-list,eraser-direct":
+      - 77.88.8.8
+      - 77.88.8.1
   fake-ip-filter-mode: rule
   fake-ip-filter:
      - RULE-SET,eraser-fakeip-filter,real-ip
@@ -47,7 +63,8 @@ tun:
   auto-route: true
   auto-detect-interface: true
   dns-hijack:
-    - any:53
+    - udp://any:53
+    - tcp://any:53
   exclude-package:
     - ru.oneme.app
     - bbl.intl.bambulab.com
@@ -154,6 +171,15 @@ proxy-groups:
     include-all: false
     proxies:
       # LEAVE THIS LINE!
+
+  - name: Напрямую
+    type: select
+    hidden: true
+    remnawave:
+      include-proxies: false
+    proxies:
+      - DIRECT
+
   - name: 📖MANGA🌸
     type: select
     hidden: false
@@ -163,13 +189,15 @@ proxy-groups:
       - Напрямую
       - VPN
   
-  - name: Напрямую
+  - name: Fortnite
     type: select
-    hidden: true
+    hidden: false
     remnawave:
-      include-proxies: false
+      include-proxies: true
     proxies:
-      - DIRECT
+      - Напрямую
+
+
 
 
 # 🎲 Управление фоновым и неразмеченным трафиком (MATCH).
@@ -377,7 +405,7 @@ rules:
   - RULE-SET,eraser-manga,📖MANGA🌸
   - RULE-SET,eraser-nintendo,VPN
   - GEOSITE,epicgames,Напрямую
-  - RULE-SET,eraser-fortnite,Напрямую
+  - RULE-SET,eraser-fortnite,Fortnite
   - RULE-SET,eraser-coros,VPN
   - RULE-SET,eraser-proxy,VPN
   - RULE-SET,eraser-direct,Напрямую
