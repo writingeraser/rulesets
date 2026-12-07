@@ -45,10 +45,10 @@ dns:
   fallback-filter:
     geoip: false
   nameserver-policy:
-    "geosite:private,rule-set:geoip-ru,rule-set:geosite-ru":
+    "geosite:private":
       - 77.88.8.8
       - 77.88.8.1
-    "rule-set:ru-inline,ru-app-list,eraser-direct":
+    "rule-set:ru-inline,ru-app-list,eraser-direct,geosite-ru":
       - 77.88.8.8
       - 77.88.8.1
   fake-ip-filter-mode: rule
